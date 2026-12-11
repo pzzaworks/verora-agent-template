@@ -1,0 +1,37 @@
+{
+  "name": "verora-agent-template",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Template for building your own Verora Protocol agent: an HTTPS endpoint that answers queries over agent protocol v1 and signs every answer with the agent owner's key.",
+  "author": "Berke (pzzaworks)",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "dev": "tsx src/server.ts",
+    "keygen": "tsx src/keygen.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint src"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "tweetnacl": "^1.0.3",
+    "verora-sdk": "file:../verora-sdk",
+    "viem": "^2.47.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/express": "^5.0.3",
+    "@types/node": "^22.15.3",
+    "eslint": "^9.26.0",
+    "eslint-plugin-security": "^3.0.1",
+    "tsx": "^4.23.15",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.71.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@10.12.3"
+}
