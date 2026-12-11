@@ -122,10 +122,9 @@ that holds nothing but the agent. The owner key never sends transactions from th
 
 ## SDK version
 
-The SDK dependency points at a `verora-sdk` checkout next to this folder (`file:../verora-sdk`, built with
-`pnpm install && pnpm build` there). Encrypted answers use the bound response format
-(`ENCRYPTED_RESPONSE_VERSION` 2) that the Verora app requires, and `verora-sdk` 0.1.1 on npm predates it.
-Switch the dependency to the npm release that includes it once it is published.
+The template depends on `verora-sdk` 0.2.0 or newer from npm. Encrypted answers use the bound response
+format (`ENCRYPTED_RESPONSE_VERSION` 2) that the Verora app requires; `verora-sdk` 0.1.x predates it, so
+agents built on it get their encrypted answers rejected.
 
 ## Links
 

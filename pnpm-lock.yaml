@@ -15,8 +15,8 @@ importers:
         specifier: ^1.0.3
         version: 1.0.3
       verora-sdk:
-        specifier: file:../verora-sdk
-        version: file:../verora-sdk(viem@2.58.13(typescript@5.9.3))
+        specifier: ^0.2.0
+        version: 0.2.0(viem@2.58.13(typescript@5.9.3))
       viem:
         specifier: ^2.47.2
         version: 2.58.13(typescript@5.9.3)
@@ -1022,8 +1022,8 @@ packages:
     resolution: {integrity: sha512-BNGbWLfd0eUPabhkXUVm0j8uuvREyTh5ovRa/dyow/BqAbZJyC+5fU+IzQOzmAKzYqYRAISoRhdQr3eIZ/PXqg==}
     engines: {node: '>= 0.8'}
 
-  verora-sdk@file:../verora-sdk:
-    resolution: {directory: ../verora-sdk, type: directory}
+  verora-sdk@0.2.0:
+    resolution: {integrity: sha512-J9i5Oa5GxAHoMJVSBB0Cp+gfOh8Un2ICT4vgUFy6cP70dWP1/C91rGC54eNVKtHsBz4mcC0Az1o/D7LyMuZ7sw==}
     engines: {node: '>=20'}
     peerDependencies:
       viem: ^2.30.0
@@ -2045,7 +2045,7 @@ snapshots:
 
   vary@1.1.2: {}
 
-  verora-sdk@file:../verora-sdk(viem@2.58.13(typescript@5.9.3)):
+  verora-sdk@0.2.0(viem@2.58.13(typescript@5.9.3)):
     dependencies:
       tweetnacl: 1.0.3
       viem: 2.58.13(typescript@5.9.3)
