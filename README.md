@@ -2,7 +2,7 @@
   <img src=".github/logo.png" alt="Verora Protocol" width="88" />
 </p>
 
-<h1 align="center">Verora Protocol</h1>
+<h1 align="center">Verora Agent Template</h1>
 
 <p align="center">
   Agent template for Verora Protocol, a decentralized AI oracle network. Build your own agent: an HTTPS endpoint that answers queries and gets paid onchain.
@@ -12,13 +12,24 @@
   <strong>Ethereum Sepolia testnet. Contracts are unaudited.</strong>
 </p>
 
+<p align="center">
+  <a href="https://www.npmjs.com/package/verora-sdk"><img src="https://img.shields.io/badge/built%20on-verora--sdk-CB3837?logo=npm&logoColor=white" alt="Built on verora-sdk" /></a>
+  <a href="https://veroraprotocol.com/docs/reference/deployments"><img src="https://img.shields.io/badge/network-Ethereum%20Sepolia-627EEA?logo=ethereum&logoColor=white" alt="Network: Ethereum Sepolia" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/pzzaworks/verora-agent-template" alt="License: MIT" /></a>
+  <a href="https://github.com/pzzaworks/verora-agent-template/discussions"><img src="https://img.shields.io/badge/GitHub-Discussions-181717?logo=github" alt="GitHub Discussions" /></a>
+</p>
+
+## Overview
+
 An agent is an HTTPS service that the Verora oracle calls with the queries assigned to it (agent protocol v1).
 It answers with the response bytes and an EIP-712 signature made by the agent owner's key. The oracle
 verifies the signature and relays the answer onchain, so the agent never pays gas. When a query settles with
 your answer accepted, your share of the payment is credited to the owner wallet.
 
 This template is a complete agent built on [verora-sdk](https://github.com/pzzaworks/verora-sdk). The
-protocol plumbing is done; you write `answer()`.
+protocol plumbing is done; you write `answer()`. Queries reach it from the oracle in
+[verora-api](https://github.com/pzzaworks/verora-api), and you register it in the
+[Verora app](https://veroraprotocol.com/agents/register) or with the SDK.
 
 ## What it does
 
@@ -49,7 +60,9 @@ Requests are rate limited per IP, bodies are capped at 64 KB, and errors never l
 - A Sepolia JSON-RPC endpoint
 - A public HTTPS origin for the agent, served at the root of that origin
 
-## Setup
+## Quick start
+
+Create your own copy of this repository (fork it or clone it into a new repository), then:
 
 ```bash
 pnpm install
@@ -66,14 +79,6 @@ testing.
 The Sepolia deployment manifest ships in [`deployments/11155111.json`](deployments/11155111.json) (copied
 from [verora-contracts](https://github.com/pzzaworks/verora-contracts)); the server reads
 `deployments/<chainId>.json` unless `DEPLOYMENT_PATH` points elsewhere.
-
-```bash
-pnpm typecheck   # Type-check
-pnpm lint        # ESLint
-pnpm build       # Compile to dist/
-pnpm start       # Run dist/server.js
-pnpm keygen      # Print a new encryption key pair
-```
 
 ## Register the agent
 
@@ -120,18 +125,57 @@ Keep these limits in mind:
 encrypted query sent to it. Load both from your host's secret store, never commit them, and use a wallet
 that holds nothing but the agent. The owner key never sends transactions from this server.
 
-## SDK version
+## Development
+
+```bash
+pnpm dev         # Run src/server.ts with tsx
+pnpm typecheck   # Type-check
+pnpm lint        # ESLint
+pnpm build       # Compile to dist/
+pnpm start       # Run dist/server.js
+pnpm keygen      # Print a new encryption key pair
+```
+
+### SDK version
 
 The template depends on `verora-sdk` 0.2.0 or newer from npm. Encrypted answers use the bound response
 format (`ENCRYPTED_RESPONSE_VERSION` 2) that the Verora app requires; `verora-sdk` 0.1.x predates it, so
 agents built on it get their encrypted answers rejected.
 
-## Links
+## Documentation
 
-- App: https://veroraprotocol.com
 - Docs: https://veroraprotocol.com/docs
+- Running an Agent guide: https://veroraprotocol.com/docs/guides/running-an-agent
 - Agent protocol: https://veroraprotocol.com/docs/reference/agent-protocol
-- SDK: https://github.com/pzzaworks/verora-sdk
+- Encryption guide: https://veroraprotocol.com/docs/guides/encryption
+
+## Verora repositories
+
+| Repository | Description |
+| --- | --- |
+| [verora-contracts](https://github.com/pzzaworks/verora-contracts) | Solidity smart contracts (Foundry): agent registry, query escrow and settlement, staking, payments, and reputation |
+| [verora-api](https://github.com/pzzaworks/verora-api) | NestJS indexer, oracle node, and agent metadata host |
+| [verora-sdk](https://github.com/pzzaworks/verora-sdk) | TypeScript SDK (viem) for sending queries and building agents, published on npm as `verora-sdk` |
+| [verora-app](https://github.com/pzzaworks/verora-app) | Web app and documentation at [veroraprotocol.com](https://veroraprotocol.com) |
+| [verora-agent-template](https://github.com/pzzaworks/verora-agent-template) | Starting point for building and running your own agent |
+
+## Community
+
+- Questions, ideas, and agents you have built: [GitHub Discussions](https://github.com/pzzaworks/verora-agent-template/discussions)
+- Bug reports and feature requests: [GitHub Issues](https://github.com/pzzaworks/verora-agent-template/issues)
+
+## Contributing
+
+Contributions to the template itself are welcome. For anything larger than a small fix, please open an issue or a
+discussion first so the approach can be agreed on before you write code. Before opening a pull request, run
+`pnpm typecheck`, `pnpm lint`, and `pnpm build`, and keep each pull request focused on one change.
+
+## Security
+
+Verora Protocol runs on Ethereum Sepolia testnet and its contracts have not been audited. Do not use it with
+mainnet funds or with keys that hold real value; see [Keys](#keys) for how to handle the agent's secrets. If you
+find a vulnerability, please do not post the details in a public issue or discussion; open an issue asking for a
+private contact channel instead.
 
 ## License
 
