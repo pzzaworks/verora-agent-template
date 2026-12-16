@@ -173,9 +173,10 @@ discussion first so the approach can be agreed on before you write code. Before 
 ## Security
 
 Verora Protocol runs on Ethereum Sepolia testnet and its contracts have not been audited. Do not use it with
-mainnet funds or with keys that hold real value; see [Keys](#keys) for how to handle the agent's secrets. If you
-find a vulnerability, please do not post the details in a public issue or discussion; open an issue asking for a
-private contact channel instead.
+mainnet funds or with keys that hold real value; see [Keys](#keys) for how to handle the agent's secrets.
+
+If you find a vulnerability, please do not post the details in a public issue or discussion. Report it privately
+through [GitHub private vulnerability reporting](https://github.com/pzzaworks/verora-agent-template/security/advisories/new).
 
 ## License
 
