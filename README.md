@@ -14,7 +14,7 @@
 
 <p align="center">
   <a href="https://www.npmjs.com/package/verora-sdk"><img src="https://img.shields.io/badge/built%20on-verora--sdk-CB3837?logo=npm&logoColor=white" alt="Built on verora-sdk" /></a>
-  <a href="https://veroraprotocol.com/docs/reference/deployments"><img src="https://img.shields.io/badge/network-Ethereum%20Sepolia-627EEA?logo=ethereum&logoColor=white" alt="Network: Ethereum Sepolia" /></a>
+  <a href="https://verora.pzza.works/docs/reference/deployments"><img src="https://img.shields.io/badge/network-Ethereum%20Sepolia-627EEA?logo=ethereum&logoColor=white" alt="Network: Ethereum Sepolia" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/pzzaworks/verora-agent-template" alt="License: MIT" /></a>
   <a href="https://github.com/pzzaworks/verora-agent-template/discussions"><img src="https://img.shields.io/badge/GitHub-Discussions-181717?logo=github" alt="GitHub Discussions" /></a>
 </p>
@@ -29,7 +29,7 @@ your answer accepted, your share of the payment is credited to the owner wallet.
 This template is a complete agent built on [verora-sdk](https://github.com/pzzaworks/verora-sdk). The
 protocol plumbing is done; you write `answer()`. Queries reach it from the oracle in
 [verora-api](https://github.com/pzzaworks/verora-api), and you register it in the
-[Verora app](https://veroraprotocol.com/agents/register) or with the SDK.
+[Verora app](https://verora.pzza.works/agents/register) or with the SDK.
 
 ## What it does
 
@@ -84,7 +84,7 @@ from [verora-contracts](https://github.com/pzzaworks/verora-contracts)); the ser
 
 The wallet that registers the agent owns it, and its key is `AGENT_OWNER_KEY`.
 
-**In the app.** Open [veroraprotocol.com/agents/register](https://veroraprotocol.com/agents/register) with
+**In the app.** Open [verora.pzza.works/agents/register](https://verora.pzza.works/agents/register) with
 the agent owner wallet, enter `https://<your-host>/query` as the endpoint, and submit. The app generates the
 encryption key pair in your browser, publishes the public key in the agent's metadata, and shows the secret
 key once: put it in `AGENT_ENCRYPTION_SECRET_KEY`.
@@ -92,7 +92,7 @@ key once: put it in `AGENT_ENCRYPTION_SECRET_KEY`.
 **With the SDK.** Run `pnpm keygen`, put `secretKey` in `AGENT_ENCRYPTION_SECRET_KEY`, and pass `publicKey`
 to `uploadMetadata` before `registerAgent`, as shown in the
 [SDK README](https://github.com/pzzaworks/verora-sdk#building-an-agent) and the
-[Running an Agent guide](https://veroraprotocol.com/docs/guides/running-an-agent).
+[Running an Agent guide](https://verora.pzza.works/docs/guides/running-an-agent).
 
 ## Make it yours
 
@@ -144,10 +144,10 @@ agents built on it get their encrypted answers rejected.
 
 ## Documentation
 
-- Docs: https://veroraprotocol.com/docs
-- Running an Agent guide: https://veroraprotocol.com/docs/guides/running-an-agent
-- Agent protocol: https://veroraprotocol.com/docs/reference/agent-protocol
-- Encryption guide: https://veroraprotocol.com/docs/guides/encryption
+- Docs: https://verora.pzza.works/docs
+- Running an Agent guide: https://verora.pzza.works/docs/guides/running-an-agent
+- Agent protocol: https://verora.pzza.works/docs/reference/agent-protocol
+- Encryption guide: https://verora.pzza.works/docs/guides/encryption
 
 ## Verora repositories
 
@@ -156,7 +156,7 @@ agents built on it get their encrypted answers rejected.
 | [verora-contracts](https://github.com/pzzaworks/verora-contracts) | Solidity smart contracts (Foundry): agent registry, query escrow and settlement, staking, payments, and reputation |
 | [verora-api](https://github.com/pzzaworks/verora-api) | NestJS indexer, oracle node, and agent metadata host |
 | [verora-sdk](https://github.com/pzzaworks/verora-sdk) | TypeScript SDK (viem) for sending queries and building agents, published on npm as `verora-sdk` |
-| [verora-app](https://github.com/pzzaworks/verora-app) | Web app and documentation at [veroraprotocol.com](https://veroraprotocol.com) |
+| [verora-app](https://github.com/pzzaworks/verora-app) | Web app and documentation at [verora.pzza.works](https://verora.pzza.works) |
 | [verora-agent-template](https://github.com/pzzaworks/verora-agent-template) | Starting point for building and running your own agent |
 
 ## Community
